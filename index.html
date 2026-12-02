@@ -10,7 +10,7 @@
 
 <body>
     <div class="Container-logo">
-        <img src="./imgs/Logo.png" alt="Logo" draggable="false">
+        <img src="./imgs/relquias_sagradas_logo_redonda.png" alt="Logo" draggable="false">
         <h1>Seja Bem-Vindo(a)</h1>
     </div>
     <div class="form-container">
@@ -19,13 +19,13 @@
 
             <div class="form-group">
                 <label for="nome">Nome e Sobrenome</label>
-                <input type="text" id="nome" name="nome" placeholder="Nome completo" minlength="2"
-                    maxlength="50" required>
+                <input type="text" id="nome" name="nome" placeholder="Nome completo" minlength="2" maxlength="50"
+                    required>
             </div>
 
             <div class="form-group">
                 <label for="email">CPF</label>
-                <input type="text" id="cpf" name="cpf" placeholder="999.999.999-99" maxlength="14" minlength="14"
+                <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14" minlength="14"
                     inputmode="numeric"
                     oninput="this.value = this.value.replace(/\D/g, '').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2')"
                     required>
@@ -34,9 +34,16 @@
             <div class="form-row">
                 <div class="form-group size-70">
                     <label for="cep">CEP</label>
-                    <input type="text" id="cep" name="cep" placeholder="000000-000" maxlength="9" minlength="9"
-                        inputmode="numeric"
-                        oninput="this.value = this.value.replace(/\D/g, '').replace(/^(\d{5})(\d)/, '$1-$2')" required>
+                    <input type="text" id="cep" name="cep" placeholder="00.000-000" maxlength="10" minlength="10"
+                        inputmode="numeric" oninput="
+            let v = this.value.replace(/\D/g, '').slice(0, 8);
+            if (v.length > 5) {
+                v = v.replace(/^(\d{2})(\d{3})(\d+)/, '$1.$2-$3');
+            } else if (v.length > 2) {
+                v = v.replace(/^(\d{2})(\d+)/, '$1.$2');
+            }
+            this.value = v;
+        " required>
                 </div>
                 <div class="form-group size-30">
                     <label for="numero">Número</label>
@@ -130,7 +137,7 @@
                         <span class="box"></span>
                         Beatos Manuel e Adílio (3°)
                     </label>
-                    
+
                     <label class="custom-checkbox">
                         <input type="checkbox" name="reliquias" value="Beato Rolando Rivi">
                         <span class="box"></span>
@@ -142,7 +149,7 @@
                         <span class="box"></span>
                         Serva de Deus Teresa Neumann (3°)
                     </label>
-                    
+
                     <label class="custom-checkbox">
                         <input type="checkbox" name="reliquias" value="Santa Joana Jugan">
                         <span class="box"></span>
@@ -162,54 +169,42 @@
                     </label>
                 </div>
             </div>
+             <div>
+                <div class="form-group">
+                    <label for="plastificada">Relíquia (tecido) de cor</label>
+                    <select id="cor" name="cor" required>
+                        <option value="" disabled selected>Nenhuma</option>
+                        <option value="Branca">Branca</option>
+                        <option value="Preta">Preta</option>
+                        <option value="Marrom">Marrom</option>
+                    </select>
+                </div>
+            </div>
             <div>
                 <div class="form-group">
-                    <label for="plastificada">Relíquia plastificada</label>
+                    <label for="plastificada">Plastificar Cartão</label>
                     <select id="plastificada" name="plastificada" required>
                         <option value="" disabled selected>Nenhuma</option>
-                        <option value="Sim (5 reais | por quantidade)">Sim (5 reais | por und)</option>
-                        <option value="Não">Não</option>
+                        <option value="Sim (5 reais | por quantidade)">Sim (R$ 5,00 por und)</option>
+                        <option value="Não plastificar">Não plastificar</option>
                     </select>
                 </div>
             </div>
             <button type="submit" class="btn-submit">Fazer Pedido</button>
         </form>
     </div>
-    <div class="info">
-        <h1>Informações importantes</h1><br>
-        <h2>
-            Relíquias de santos são restos mortais ou objetos pessoais de pessoas consideradas santas pela Igreja
-            Católica.<br><br>
-            <ul>
-                <li>Primeira classe: Partes do corpo do santo, como
-                    fragmentos de ossos (ex ossibus), carne, cabelo ou sangue.
-                </li><br>
-                <li>Segunda classe: Roupas ou objetos pessoais que o
-                    santo utilizou em vida.
-                </li><br>
-                <li>Terceira classe: Objetos ou tecidos que tocaram em uma relíquia de primeira ou
-                    segunda classe
-                </li><br>
-            </ul>
-            O que a Igreja Ensina <br><br>
-            <strong>Veneração e não adoração:</strong>
-            Os católicos veneram as relíquias para se aproximarem espiritualmente de Deus. Apenas Deus recebe
-            adoração.<br>
-            <strong>Proteção e cuidado:</strong> A Igreja proíbe a venda de relíquias e exige que sejam guardadas com
-            segurança e respeito em locais sagrados.<br><br>
-            OBS:<br>
-            As relíquias disponíveis no momento são todas de 3° Grau.<br><br>
-            Não vendemos relíquias, o valor cobrado no pedido da(s) relíquia(s) é para custos no envio e plastificação
-            do cartão.<br><br>
-            Custo pelo envio: 20 reais (envelope | Correios)<br><br>
-            Custo pela plastificação: 5 reais por unidade<br><br>
-            Após clicar em "Fazer pedido" Você será direcionado para o contato de WhatsApp do responsável pela confeccão
-            e envio das relíquias.<br><br>
-            Por lá tudo ficará esclarecido sobre a questão do custo e valor final, o pagamento é feito na chave PIX do
-            proprietário.
-        </h2>
+    <div class="document">
+        <h1>Documento de Esclarecimento</h1>
+        <a href="./docs/Documento de Esclarecimento.pdf" target="_blank">
+            <button>Download</button>
+        </a>
     </div>
-
+    <div class="document2">
+        <h1>Faça uma doação</h1>
+        <h1>Chave PIX:</h1><h2>+5562981369705</h2>
+        <h1>Essa doação é para me ajudar na compra de materias para a confecção de relíquias</h1>
+        <h1>Como: Santinhos, Envelopes, Adesivos e Tecidos</h1>
+    </div>
     <script>
         document.getElementById('formReliquia').addEventListener('submit', function (e) {
             e.preventDefault();
@@ -223,6 +218,7 @@
             const endereco = document.getElementById('endereco').value;
             const cidade = document.getElementById('cidade').value;
             const estado = document.getElementById('estado').value;
+            const cor = document.getElementById('cor').value;
             const plastificada = document.getElementById('plastificada').value;
 
             const checkboxes = document.querySelectorAll('input[name="reliquias"]:checked');
@@ -234,11 +230,12 @@
                 return;
             }
 
-            let msg = `*Novo Pedido de Relíquia*\n\n`;
-            msg += `Nome: ${nome}\nCPF: ${cpf}\n CEP: ${cep}\n\n`;
-            msg += `Rua/Av: ${endereco}, Nº ${numero}\n Complemento ${complemento}\n 
-            Cidade/Estado: ${cidade} - ${estado}\n\n`;
-            msg += `Relíquias selecionadas:\n - ${reliquias.join('\n   - ')}\n\n`;
+            let msg = `*Solicitação de Relíquia*\n\n`;
+            msg += `Destinatário: ${nome}\nCPF: ${cpf}\nCEP: ${cep}\n`;
+            msg += `Rua/Av: ${endereco}, Cidade - Estado: ${cidade} - ${estado}\n\n`;
+            msg += `Nº ${numero}\nComplemento: ${complemento}\n`;
+            msg += `Relíquias Solicitadas:\n · ${reliquias.join('\n · ')}\n\n`;
+            msg += `Cor da relíquia (tecido): ${cor}\n`;
             msg += `Plastificar Cartão: ${plastificada}\n`;
 
             window.open(
@@ -268,10 +265,10 @@
             const label = checkbox.closest('label');
 
             if (disponivel === false) {
-                checkbox.disabled = true; 
-                checkbox.checked = false; 
+                checkbox.disabled = true;
+                checkbox.checked = false;
                 label.style.opacity = "0.6";
-                label.style.cursor = "not-allowed"; 
+                label.style.cursor = "not-allowed";
 
                 if (!label.querySelector('i')) {
                     const aviso = document.createElement('i');
