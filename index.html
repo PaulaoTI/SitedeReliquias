@@ -169,17 +169,6 @@
                     </label>
                 </div>
             </div>
-             <div>
-                <div class="form-group">
-                    <label for="plastificada">Relíquia (tecido) de cor</label>
-                    <select id="cor" name="cor" required>
-                        <option value="" disabled selected>Nenhuma</option>
-                        <option value="Branca">Branca</option>
-                        <option value="Preta">Preta</option>
-                        <option value="Marrom">Marrom</option>
-                    </select>
-                </div>
-            </div>
             <div>
                 <div class="form-group">
                     <label for="plastificada">Plastificar Cartão</label>
@@ -219,7 +208,6 @@
             const endereco = document.getElementById('endereco').value;
             const cidade = document.getElementById('cidade').value;
             const estado = document.getElementById('estado').value;
-            const cor = document.getElementById('cor').value;
             const plastificada = document.getElementById('plastificada').value;
 
             const checkboxes = document.querySelectorAll('input[name="reliquias"]:checked');
@@ -236,7 +224,6 @@
             msg += `Rua/Av: ${endereco}, Cidade - Estado: ${cidade} - ${estado}\n\n`;
             msg += `Nº ${numero}\nComplemento: ${complemento}\n`;
             msg += `Relíquias Solicitadas:\n · ${reliquias.join('\n · ')}\n\n`;
-            msg += `Cor da relíquia (tecido): ${cor}\n`;
             msg += `Plastificar Cartão: ${plastificada}\n`;
 
             window.open(
@@ -273,7 +260,7 @@
 
                 if (!label.querySelector('i')) {
                     const aviso = document.createElement('i');
-                    aviso.textContent = 'Indisponível';
+                    aviso.textContent = '';
                     label.appendChild(aviso);
                 }
             }
